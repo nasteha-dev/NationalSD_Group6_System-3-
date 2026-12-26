@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+/* ===== GROUP 6 DESIGN COLORS & FONTS ===== */
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Poppins", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-navy-50: #eef2fa;
+  --color-navy-100: #d7e0f2;
+  --color-navy-200: #aebcdc;
+  --color-navy-500: #3a4f8a;
+  --color-navy-700: #1e3a85;
+  --color-navy-800: #162e71;
+  --color-navy-900: #0f2257;
+
+  --color-ink: #1b2f6b;
+
+  --color-brand-50: #ebf2fe;
+  --color-brand-100: #dce6fa;
+  --color-brand-200: #b5c9f0;
+  --color-brand-500: #5585e4;
+  --color-brand-600: #3f75e0;
+  --color-brand-700: #2f62c9;
+
+  --color-teal-50: #ebf2fe;
+  --color-teal-100: #dce6fa;
+  --color-teal-500: #5585e4;
+  --color-teal-600: #3f75e0;
+  --color-teal-700: #2f62c9;
+  --color-teal-800: #234ea8;
+
+  --color-page: #f6f8fc;
+  --color-line: #e3e8f2;
+  --color-pending: #f09343;
+  --color-pending-bg: #fde3cc;
+  --color-ok: #3fae52;
+}
+
+/* ===== LIGHT MODE ===== */
+
+html {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-page font-sans text-slate-800 antialiased;
+}
+
+/* ===== COMPONENTS ===== */
+
+@layer components {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .page-title {
+    @apply font-display text-[30px] font-bold leading-tight text-ink md:text-[34px];
+  }
+
+  .card {
+    @apply rounded-2xl border border-line bg-white shadow-[0_6px_24px_-12px_rgba(22,46,113,.12)];
+  }
+
+  .label {
+    @apply mb-1.5 block text-[14px] font-medium text-slate-800;
+  }
+
+  .input {
+    @apply w-full rounded-lg border border-[#d5dbe7] bg-white px-3.5 py-2.5 text-sm outline-none transition placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/15 disabled:bg-brand-50 disabled:text-slate-500;
+  }
+
+  .input-error {
+    @apply border-red-400 focus:border-red-500 focus:ring-red-500/15;
+  }
+
+  .tbl {
+    @apply w-full border-separate border-spacing-0;
+  }
+
+  .th {
+    @apply bg-brand-50 px-4 py-4 text-left text-[15px] font-semibold text-ink first:rounded-l-xl last:rounded-r-xl;
+  }
+
+  .td {
+    @apply border-b border-[#eef1f7] px-4 py-3.5 text-[14.5px] font-medium text-slate-900;
+  }
+
+  .chat-md p {
+    @apply mb-2 last:mb-0;
+  }
+
+  .chat-md ul {
+    @apply mb-2 list-disc pl-5;
+  }
+}
+
+/* =================================
+   DARK MODE
+================================= */
+
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background-color: #111827 !important;
+  color: #f9fafb !important;
+}
+
+/* Backgrounds */
+
+html.dark .bg-page {
+  background-color: #111827 !important;
+}
+
+html.dark .bg-white,
+html.dark .card {
+  background-color: #1f2937 !important;
+  border-color: #374151 !important;
+  color: #f9fafb !important;
+}
+
+/* Text colors */
+
+html.dark .page-title,
+html.dark .label,
+html.dark .text-ink,
+html.dark .text-slate-900,
+html.dark .text-slate-800,
+html.dark .text-slate-700,
+html.dark .text-slate-600 {
+  color: #e5e7eb !important;
+}
+
+html.dark .text-slate-500,
+html.dark .text-slate-400 {
+  color: #9ca3af !important;
+}
+
+/* Borders */
+
+html.dark .border-line {
+  border-color: #374151 !important;
+}
+
+/* Tables */
+
+html.dark .th {
+  background-color: #26364d !important;
+  color: #bfdbfe !important;
+}
+
+html.dark .td {
+  background-color: #1f2937 !important;
+  color: #e5e7eb !important;
+  border-color: #374151 !important;
+}
+
+/* Forms and inputs */
+
+html.dark .input,
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background-color: #1f2937 !important;
+  color: #f9fafb !important;
+  border-color: #4b5563 !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #9ca3af !important;
+}
+
+/* Hover effects */
+
+html.dark .hover\:bg-brand-50:hover {
+  background-color: #26364d !important;
+}
+
+/* Shadows */
+
+html.dark .card {
+  box-shadow: none !important;
+}
+
+/* ===== LOGIN PAGE DARK MODE FIX ===== */
+
+html.dark .login-panel {
+  background-color: #1f2937 !important;
+  color: #f9fafb !important;
+}
+
+html.dark .login-panel h1,
+html.dark .login-panel h2,
+html.dark .login-panel label,
+html.dark .login-panel p {
+  color: #e5e7eb !important;
+}
+
+html.dark .login-panel input {
+  background-color: #111827 !important;
+  color: #f9fafb !important;
+  border-color: #4b5563 !important;
+}
+
+html.dark .login-panel input::placeholder {
+  color: #9ca3af !important;
+}
+
+html.dark .login-brand-panel {
+  background-color: #172554 !important;
+}
+
+html.dark .login-brand-panel h1,
+html.dark .login-brand-panel p {
+  color: #e5e7eb !important;
+}

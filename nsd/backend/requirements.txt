@@ -1,0 +1,12 @@
+Django>=5.2,<5.3
+djangorestframework==3.18.3
+djangorestframework-simplejwt==5.5.1
+django-cors-headers==4.9.0
+django-filter==26.2
+PyMySQL==1.2.4
+python-dotenv==1.2.3
+openpyxl==3.1.5
+reportlab==5.0.1
+# AI providers (only the one you configure is used)
+anthropic==2.23.0
+openai==3.74.1
